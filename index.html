@@ -218,5 +218,16 @@ calcCes2();
       break;
     }
   }
+  // AUTOMATICO CESANTIAS Y VACACIONES
+  var totalAuto = guardado=='shovel' ? 164800000 : 123600000;
+  var inputs=document.querySelectorAll('input');
+  for(var j=0;j<inputs.length;j++){
+    var txt=(inputs[j].placeholder||'')+' '+(inputs[j].closest('div')?inputs[j].closest('div').textContent:'');
+    if(txt.toLowerCase().indexOf('total ganado')>-1 || txt.toLowerCase().indexOf('ganado en el a')>-1){
+      inputs[j].value=totalAuto;
+      inputs[j].dispatchEvent(new Event('input',{bubbles:true}));
+      inputs[j].dispatchEvent(new Event('change',{bubbles:true}));
+    }
+  }
 })();
 </script>
