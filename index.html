@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Turnos 2027 - Drummond Ltd.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e7;color:#1a1a1a;font-family:system-ui,-apple-system,Arial,sans-serif}
+.app{max-width:430px;margin:0 auto;min-height:100dvh;background:#f6f1e7;padding-bottom:20px}
+.top{position:sticky;top:0;background:#f6f1e7;padding:12px 14px 8px;z-index:10}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center}
+.logoBox{background:#0f3d2e;color:#fff;border-radius:10px;padding:8px 10px;text-align:center;line-height:1}
+.logoBox b{font-size:12px;letter-spacing:1px;display:block}
+.logoBox span{font-size:8px;letter-spacing:2px}
+.logoText b{font-size:15px}.logoText span{font-size:11px;color:#666}
+.topBtns{display:flex;gap:6px}.topBtns button{border:1px solid #ddd;background:#fff;padding:8px 10px;border-radius:20px;font-weight:700;font-size:12px;cursor:pointer}
+.topBtns button.hoy{background:#0f3d2e;color:#fff;border-color:#0f3d2e}
+.hero{padding:14px 14px 4px}.hero small{color:#0f3d2e;font-weight:800;letter-spacing:1px;font-size:11px}
+.hero h1{font-family:Georgia,serif;font-size:36px;line-height:1;margin:6px 0 8px;font-weight:400}
+.hero p{color:#555;font-size:13px;line-height:1.4;margin:0}
+.ciclo{padding:12px 14px}.ciclo small{color:#0f3d2e;font-weight:800;letter-spacing:1px;font-size:11px}
+.cicloRow{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.cicloRow span{padding:6px 10px;border-radius:8px;font-weight:800;font-size:13px}
+.c7D{background:#ffecb0}.c3L{background:#e6f5e0}.c7N{background:#dbe6ff}.c4L{background:#e6f5e0}.ciclo p{font-size:12px;color:#666;margin:6px 0 0}
+.turnos{display:flex;gap:6px;padding:0 14px}.turnos button{flex:1;border:1px solid #ddd;background:#fff;padding:9px;border-radius:20px;font-weight:800;cursor:pointer}.turnos button.active{background:#0f3d2e;color:#fff}
+.card{background:#fff;border-radius:16px;margin:12px 14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.cardTop{display:flex;justify-content:space-between;align-items:flex-start}.cardTop small{letter-spacing:1px;font-size:10px;color:#888;font-weight:700}.cardTop h2{font-family:Georgia,serif;font-size:26px;margin:2px 0 0;font-weight:400}
+.navBtns{display:flex;gap:6px}.navBtns button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:16px;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;color:#444;margin-top:10px}
+.hint{text-align:center;font-size:11px;color:#888;padding:0 14px}
+#calWrap{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#calWrap::-webkit-scrollbar{display:none}.month{min-width:100%;scroll-snap-align:center;padding:0 2px;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dow{text-align:center;font-size:11px;color:#888;font-weight:700;padding:6px 0}
+.day{background:#fff;border:1px solid #eee;border-radius:8px;min-height:58px;padding:4px 3px;position:relative;overflow:hidden}
+.day.today{outline:2px solid #0f3d2e}.day .num{font-size:12px}.day .num.dom{color:#c00}.day .festName{font-size:8px;color:#c00;line-height:1.1}
+.day .code{font-size:11px;font-weight:700;text-align:center;border-radius:6px;padding:3px 0;margin-top:3px}
+.D{background:#ffecb0;color:#5a4a00}.N{background:#dbe6ff;color:#1e3a8a}.L{background:#e6f5e0;color:#1e5a1e}
+.badge{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.badgeC{background:#fff;border:1px solid #999}.badgeS{background:#0f3d2e;color:#fff}
+.liq{padding:4px 14px}.liq h2{font-family:Georgia,serif;font-size:26px;font-weight:400;margin:0}.liq p{font-size:12px;color:#666;margin:2px 0 10px}
+.qCard{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.qTop{display:flex;justify-content:space-between;align-items:center}.qTop b{font-size:14px}.qTop span{background:#e6f5e0;color:#1e5a1e;font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px}
+.qSub{font-size:12px;color:#666;margin:4px 0 10px}.qRow{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f0f0}
+.qRow.red{color:#d32f2f;font-weight:700}.qRow.total{border:none;border-top:2px solid #eee;padding-top:10px;font-weight:800;color:#0f3d2e}.qRow.total b{font-size:18px}
+.qRow.neto{background:#0f3d2e;color:#fff;border-radius:10px;padding:10px;margin-top:8px}.qRow.neto b{font-size:18px}
+.note{background:#fff;border-radius:14px;padding:12px;margin:10px 14px;font-size:12px;line-height:1.5;color:#444}.note b{color:#000}.note .red{color:#d32f2f;font-weight:700}
+.detail{background:#0f3d2e;color:#fff;border-radius:14px;padding:12px;margin:10px 14px;font-size:12px;line-height:1.5;display:none}.detail.show{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="topbar"><div class="logo"><div class="logoBox"><b>DRUMMOND</b><span>LTD.</span></div><div class="logoText"><b>Turnos 2027</b><br><span>Planificador personal</span></div></div><div class="topBtns"><button onclick="toggleDark()">Noche</button><button class="hoy" onclick="goToday()">Hoy</button></div></div></div>
+<div class="hero"><small>DRUMMOND LTD. . COLOMBIA . 2027</small><h1>Calendario<br>de turnos</h1><p>Consulta tus turnos, los festivos y el pago neto de cada quincena con descuentos.</p></div>
+<div class="ciclo"><small>CICLO DE 21 DIAS</small><div class="cicloRow"><span class="c7D">7D</span><span class="c3L">3L</span><span class="c7N">7N</span><span class="c4L">4L</span></div><p>Inicio: 29 dic 2026 - Turno 1</p></div>
+<div class="turnos"><button class="turnBtn active" data-t="1" onclick="setTurno(1)">Turno 1</button><button class="turnBtn" data-t="2" onclick="setTurno(2)">Turno 2</button><button class="turnBtn" data-t="3" onclick="setTurno(3)">Turno 3</button></div>
+<div class="card"><div class="cardTop"><div><small>VISTA MENSUAL</small><h2 id="monthTitle">Enero 2027</h2></div><div class="navBtns"><button onclick="moveMonth(-1)">&lt;</button><button onclick="moveMonth(1)">&gt;</button></div></div><div class="legend"><span>Dia (12 h)</span><span>Noche (12 h)</span><span>Libre (11,5 h)</span><span>Pago (15 y fin de mes)</span><span>Corte (9 y 24)</span><span>Domingo o festivo</span></div><div class="hint">Desliza con el dedo para cambiar de mes</div><div id="calWrap"><div id="cal" style="display:flex;width:100%"></div></div></div>
+<div class="liq"><h2>Liquidacion quincenal</h2><p>Cortes el 9 y el 24 . Pagos el 15 y a fin de mes . Si cae fin de semana o festivo, se adelanta al viernes anterior habil</p><div id="liqBox"></div></div>
+<div id="detailBox" class="detail"></div>
+<div class="note"><b>Hora base:</b> $ 23.197 COP . <b>Nocturno:</b> +35% . <b>Domingo o festivo:</b> +100%.<br><b>Descuentos en cada pago:</b> <span class="red">Salud 4% - Pension 4% - Solidaridad 1% - Retencion 8% = Total 17%</span><br>Los montos son estimados.<br><br>Selecciona un dia para ver el detalle.</div>
+</div>
+<script>
+var RATE=23196.87;var turno=1;
+var FESTIVOS={"2026-12-08":"Inmaculada","2026-12-25":"Navidad","2027-01-01":"Ano Nuevo","2027-01-11":"Reyes Magos","2027-03-22":"San Jose","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Dia del Trabajo","2027-05-10":"Ascension","2027-05-31":"Corpus Christi","2027-06-07":"Sagrado Corazon","2027-06-28":"San Pedro y San Pablo","2027-07-20":"Independencia","2027-08-07":"Batalla Boyaca","2027-08-16":"Asuncion","2027-10-18":"Dia de la Raza","2027-11-01":"Todos los Santos","2027-11-15":"Independencia Cartagena","2027-12-08":"Inmaculada","2027-12-25":"Navidad"};
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0')}
+function isFest(d){return FESTIVOS[key(d)]||null}
+function isSun(d){return d.getDay()===0}
+function isNoWork(d){return (d.getMonth()===4&&d.getDate()===1)||(d.getMonth()===11&&d.getDate()===31)||(d.getMonth()===0&&d.getDate()===1)}
+var ANCLA=new Date(2026,11,29);
+function getCode(date,t){var diff=Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate())-ANCLA)/86400000);var off=(t-1)*7;var pos=((diff-off)%21+21)%21;if(pos<7)return 'D';if(pos<10)return 'L';if(pos<17)return 'N';return 'L';}
+function mult(date,isNight){var m=1;if(isNight)m+=0.35;if(isFest(date)||isSun(date))m+=1.0;if(date.getMonth()===11&&date.getDate()===31&&!isNight)m=1;return m;}
+function payFor(date,t){var code=getCode(date,t);var noWork=isNoWork(date);var eff=code;if(noWork&&code==='L')eff='D';if(code==='L'&&!noWork){var m=(isFest(date)||isSun(date))?2:1;return{code:code,eff:eff,amount:11.5*RATE*m,hours:11.5,detail:'Libre compensatorio 11,5 h'};}if(eff==='D'){var m2=mult(date,false);if(date.getMonth()===11&&date.getDate()===31)m2=1;return{code:code,eff:eff,amount:12*RATE*m2,hours:12,detail:'Dia 12 h x '+m2.toFixed(2)};}if(eff==='N'){var d2=new Date(date);d2.setDate(d2.getDate()+1);var m1=mult(date,true),m22=mult(d2,true);return{code:code,eff:eff,amount:6*RATE*m1+6*RATE*m22,hours:12,detail:'Noche 6 h x '+m1.toFixed(2)+' + 6 h x '+m22.toFixed(2)};}return{code:code,eff:eff,amount:0,hours:0,detail:''};}
+function fmt(n){return '$ '+Math.round(n).toLocaleString('es-CO')}
+function adjustPay(d){
+var pay=new Date(d);
+while(pay.getDay()===0||pay.getDay()===6||isFest(pay)){pay.setDate(pay.getDate()-1);}
+while(pay.getDay()!==5){pay.setDate(pay.getDate()-1);if(isFest(pay))continue;}
+while(isFest(pay)){pay.setDate(pay.getDate()-1);while(pay.getDay()!==5){pay.setDate(pay.getDate()-1);}}
+return {date:pay,moved:pay.getTime()!==d.getTime(),orig:new Date(d)};
+}
+function render(){var cal=document.getElementById('cal');cal.innerHTML='';var start=new Date(2026,11,1);for(var mi=0;mi<14;mi++){var y=start.getFullYear(),m=start.getMonth()+mi;var first=new Date(y,m,1),last=new Date(y,m+1,0);var div=document.createElement('div');div.className='month';var grid=document.createElement('div');grid.className='grid';['LUN','MAR','MIE','JUE','VIE','SAB','DOM'].forEach(function(x){var e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e);});var offset=(first.getDay()+6)%7;for(var i=0;i<offset;i++){grid.appendChild(document.createElement('div'));}for(var d=1;d<=last.getDate();d++){var date=new Date(y,m,d);var code=getCode(date,turno);var fest=isFest(date);var cell=document.createElement('div');cell.className='day'+(key(date)===key(new Date())?' today':'');var numClass=isSun(date)||fest?'num dom':'num';var label=code==='D'?'Dia':code==='N'?'Noche':'Libre';var badge='';if(date.getDate()===9||date.getDate()===24)badge='<div class="badge badgeC">C</div>';if(date.getDate()===15||date.getDate()===last.getDate())badge='<div class="badge badgeS">$</div>';cell.innerHTML='<div class="'+numClass+'">'+d+'</div>'+(fest?'<div class="festName">'+fest+'</div>':'')+'<div class="code '+code+'">'+label+'</div>'+badge;(function(dt){cell.onclick=function(){showDay(dt);}})(date);grid.appendChild(cell);}div.appendChild(grid);cal.appendChild(div);}renderLiq();updateLabel();}
+function renderLiq(){var box=document.getElementById('liqBox');box.innerHTML='';var idx=Math.round(document.getElementById('calWrap').scrollLeft/document.getElementById('calWrap').clientWidth||0);var base=new Date(2026,11+idx,1);var y=base.getFullYear(),m=base.getMonth();var periods=[{title:'Primera quincena',start:new Date(y,m-1,25),end:new Date(y,m,9),pay:new Date(y,m,15)},{title:'Segunda quincena',start:new Date(y,m,10),end:new Date(y,m,24),pay:new Date(y,m+1,0)}];periods.forEach(function(p){var totD=0,totN=0,totL=0,cD=0,cN=0,cL=0,totH=0;for(var d=new Date(p.start);d<=p.end;d.setDate(d.getDate()+1)){var r=payFor(new Date(d),turno);totH+=r.hours;if(r.eff==='D'){totD+=r.amount;cD++}else if(r.eff==='N'){totN+=r.amount;cN++}else{totL+=r.amount;cL++}}var bruto=totD+totN+totL;var salud=bruto*0.04,pension=bruto*0.04,soli=bruto*0.01,reten=bruto*0.08;var totalDesc=salud+pension+soli+reten;var neto=bruto-totalDesc;var payInfo=adjustPay(p.pay);var payLabel=payInfo.date.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+(payInfo.moved?' (se adelanto del '+p.pay.getDate()+')':'');var card=document.createElement('div');card.className='qCard';card.innerHTML='<div class="qTop"><b>'+p.title+'</b><span>Pago '+payLabel+'</span></div><div class="qSub">Del '+p.start.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' al '+p.end.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' . '+totH.toFixed(1).replace('.',',')+' h . Turno '+turno+'</div><div class="qRow"><span>Turnos de dia ('+cD+')</span><span>'+fmt(totD)+'</span></div><div class="qRow"><span>Turnos de noche ('+cN+')</span><span>'+fmt(totN)+'</span></div><div class="qRow"><span>Dias libres ('+cL+')</span><span>'+fmt(totL)+'</span></div><div class="qRow total"><span>Total bruto</span><b>'+fmt(bruto)+'</b></div><div class="qRow red"><span>- Salud 4%</span><span>- '+fmt(salud)+'</span></div><div class="qRow red"><span>- Pension 4%</span><span>- '+fmt(pension)+'</span></div><div class="qRow red"><span>- Solidaridad 1%</span><span>- '+fmt(soli)+'</span></div><div class="qRow red"><span>- Retencion 8%</span><span>- '+fmt(reten)+'</span></div><div class="qRow red"><span>Total descuentos 17%</span><span>- '+fmt(totalDesc)+'</span></div><div class="qRow neto"><span>Neto a recibir</span><b>'+fmt(neto)+'</b></div>';box.appendChild(card);});}
+function moveMonth(dir){var w=document.getElementById('calWrap');w.scrollBy({left:dir*w.clientWidth,behavior:'smooth'});setTimeout(function(){updateLabel();renderLiq();},400);}
+function updateLabel(){var w=document.getElementById('calWrap');var idx=Math.round(w.scrollLeft/w.clientWidth||0);var d=new Date(2026,11+idx,1);document.getElementById('monthTitle').textContent=d.toLocaleString('es-CO',{month:'long',year:'numeric'});}
+function showDay(date){var p=payFor(date,turno);var box=document.getElementById('detailBox');box.classList.add('show');var bruto=p.amount;var neto=bruto*0.83;box.innerHTML='<b>'+date.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' - Turno '+turno+' - '+(p.code==='D'?'Dia':p.code==='N'?'Noche':'Libre')+'</b><br>'+p.detail+'<br>Bruto este dia: <b>'+fmt(bruto)+'</b> | Descuentos 17%: <span style="color:#ffcccc">- '+fmt(bruto*0.17)+'</span> | Neto: <b>'+fmt(neto)+'</b>'+(isNoWork(date)?'<br>NO SE TRABAJA, se paga como trabajado':'');box.scrollIntoView({behavior:'smooth'});}
+function setTurno(t){turno=t;document.querySelectorAll('.turnBtn').forEach(function(b){b.classList.toggle('active',b.dataset.t==t)});render();}
+function goToday(){document.getElementById('calWrap').scrollTo({left:0,behavior:'smooth'});setTimeout(function(){updateLabel();renderLiq();},400);}
+function toggleDark(){document.body.style.filter=document.body.style.filter?'':'invert(0.9)';}
+document.getElementById('calWrap').addEventListener('scroll',function(){updateLabel();renderLiq();});
+render();
+</script>
+</body>
+</html>
