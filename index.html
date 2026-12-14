@@ -181,7 +181,7 @@ function calcCes2(){
   var res=document.getElementById('resCes2');
   var fecha=document.getElementById('fechaCes');
   if(modoCes=='ces'){
-    var ces=dia*dias;
+    var ces=dia*dias/12;
     var inter=ces*0.12*dias/360;
     res.innerHTML='Valor día promedio: <b>$'+Math.round(dia).toLocaleString('es-CO')+'</b><br>Cesantías: <b>$'+Math.round(ces).toLocaleString('es-CO')+'</b><br>Intereses 12%: <b>$'+Math.round(inter).toLocaleString('es-CO')+'</b>';
     fecha.textContent='Intereses se pagan el 29 de enero • Cesantías se consignan al fondo el 14 de febrero';
