@@ -153,3 +153,24 @@ setInterval(function(){
 },500);
 })();
 </script>
+<div id="cesantiasCard" style="margin:12px;background:#0f172a;color:white;border-radius:14px;padding:16px">
+<h3 style="margin:0 0 10px">💰 Cesantías</h3>
+<label>Salario promedio mensual</label>
+<input id="salProm" type="number" value="10300000" style="width:100%;padding:10px;border-radius:8px;border:none;margin:4px 0 10px">
+<label>Días trabajados en el año (360 = año completo)</label>
+<input id="diasCes" type="number" value="360" style="width:100%;padding:10px;border-radius:8px;border:none;margin:4px 0 12px">
+<div id="resCes" style="background:#1e293b;padding:12px;border-radius:10px;line-height:1.7"></div>
+<p style="font-size:12px;color:#94a3b8;margin:10px 0 0">Intereses 12% se pagan el 29 de enero • Cesantías se consignan al fondo el 14 de febrero</p>
+</div>
+<script>
+function calcCes(){
+  var s=parseFloat(document.getElementById('salProm').value)||0;
+  var d=parseFloat(document.getElementById('diasCes').value)||0;
+  var ces=s*d/360;
+  var inter=ces*0.12*d/360;
+  document.getElementById('resCes').innerHTML='Cesantías a consignar 14 Feb: <b>$'+Math.round(ces).toLocaleString('es-CO')+'</b><br>Intereses 12% a pagar 29 Ene: <b>$'+Math.round(inter).toLocaleString('es-CO')+'</b>';
+}
+document.getElementById('salProm').addEventListener('input',calcCes);
+document.getElementById('diasCes').addEventListener('input',calcCes);
+calcCes();
+</script>
