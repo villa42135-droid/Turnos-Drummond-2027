@@ -60,7 +60,7 @@ body{margin:0;background:#f6f1e7;color:#1a1a1a;font-family:system-ui,-apple-syst
 <div class="note"><b>Hora base:</b> $ 23.197 COP . <b>Nocturno:</b> +35% . <b>Domingo o festivo:</b> +100%.<br><b>Descuentos en cada pago:</b> <span class="red">Salud 4% - Pension 4% - Solidaridad 1% - Retencion 8% = Total 17%</span><br>Los montos son estimados.<br><br>Selecciona un dia para ver el detalle.</div>
 </div>
 <script>
-var RATE=23196.87;var turno=1;
+var  RATE=parseFloat(localStorage.getItem('valorHoraActual')) || 23196.87; var turno=1;
 var FESTIVOS={"2026-12-08":"Inmaculada","2026-12-25":"Navidad","2027-01-01":"Ano Nuevo","2027-01-11":"Reyes Magos","2027-03-22":"San Jose","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Dia del Trabajo","2027-05-10":"Ascension","2027-05-31":"Corpus Christi","2027-06-07":"Sagrado Corazon","2027-06-28":"San Pedro y San Pablo","2027-07-20":"Independencia","2027-08-07":"Batalla Boyaca","2027-08-16":"Asuncion","2027-10-18":"Dia de la Raza","2027-11-01":"Todos los Santos","2027-11-15":"Independencia Cartagena","2027-12-08":"Inmaculada","2027-12-25":"Navidad"};
 function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0')}
 function isFest(d){return FESTIVOS[key(d)]||null}
