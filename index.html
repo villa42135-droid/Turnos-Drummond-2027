@@ -209,14 +209,13 @@ calcCes2();
   +'<div onclick="localStorage.setItem(\'cargoOperador\',\'truck\');localStorage.setItem(\'valorHoraActual\',23196.87);location.reload()" style="flex:1;background:#0f172a;color:white;border-radius:14px;padding:14px;text-align:center;cursor:pointer;border:3px solid '+bordeT+'"><div style="font-size:26px">🚛</div><div style="font-weight:900">Truck Operators</div><div style="font-size:12px;color:#94a3b8">$23.196,87 / hora</div><div style="font-size:11px;margin-top:6px;color:#22c55e">'+(guardado=='truck'?'✅ SELECCIONADO':'Toca para usar')+'</div></div>'
   +'<div onclick="localStorage.setItem(\'cargoOperador\',\'shovel\');localStorage.setItem(\'valorHoraActual\',30925.43);location.reload()" style="flex:1;background:#0f172a;color:white;border-radius:14px;padding:14px;text-align:center;cursor:pointer;border:3px solid '+bordeS+'"><div style="font-size:26px">🏗️</div><div style="font-weight:900">Shovels Operators</div><div style="font-size:12px;color:#94a3b8">$30.925,43 / hora</div><div style="font-size:11px;margin-top:6px;color:#f59e0b">'+(guardado=='shovel'?'✅ SELECCIONADO':'Toca para usar')+'</div></div>'
   +'</div>';
-  // Lo ponemos ANTES de la liquidación, no después
-  var all=document.querySelectorAll('div,h1,h2,h3');
+  // Lo ponemos JUSTO ANTES de Liquidacion quincenal
+  var all=document.querySelectorAll('*');
   for(var i=0;i<all.length;i++){
-    if(all[i].textContent && all[i].textContent.indexOf('Total bruto')!==-1){
-      var seccion=all[i].closest('div');
-      if(seccion && seccion.parentNode){ seccion.parentNode.insertBefore(div, seccion); break; }
+    if(all[i].textContent && all[i].textContent.trim()==='Liquidacion quincenal'){
+      all[i].parentNode.insertBefore(div, all[i]);
+      break;
     }
   }
-  window.valorHora = parseFloat(localStorage.getItem('valorHoraActual')) || 23196.87;
 })();
 </script>
