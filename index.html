@@ -98,3 +98,39 @@ render();
 </script>
 </body>
 </html>
+<script>
+(function(){
+var u = localStorage.getItem('usuarioActual');
+function aplicarTurno(){
+  var t = localStorage.getItem('turno_'+u);
+  if(t && window.turno!==t){ turno=t; try{render();}catch(e){} }
+}
+if(!u){
+  var div=document.createElement('div');
+  div.id='loginBox';
+  div.style.cssText='position:fixed;inset:0;background:#0f172a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center';
+  div.innerHTML='<h2 style="color:white;margin:0">👋 Calendario Turnos</h2><p style="color:#cbd5e1">Escribe tu nombre para entrar</p><input id="nombreUser" placeholder="Ej: Carlos" style="padding:12px;border-radius:10px;border:none;width:90%;max-width:300px;font-size:16px;text-align:center"><button id="entrarBtn" style="padding:12px 20px;border:none;border-radius:10px;background:#22c55e;color:white;font-weight:800;font-size:16px">Entrar</button>';
+  document.body.appendChild(div);
+  document.getElementById('entrarBtn').onclick=function(){
+    var n=document.getElementById('nombreUser').value.trim();
+    if(!n){alert('Escribe tu nombre');return;}
+    localStorage.setItem('usuarioActual',n);
+    u=n; div.remove(); mostrarNombre(); aplicarTurno();
+  };
+} else {
+  mostrarNombre(); aplicarTurno();
+}
+function mostrarNombre(){
+  var b=document.createElement('div');
+  b.style.cssText='text-align:center;padding:6px;font-weight:800;background:#dcfce7';
+  b.innerHTML='👤 '+u+' | <a href="#" id="cambiarUser" style="color:blue">Cambiar usuario</a>';
+  document.body.insertBefore(b, document.body.firstChild);
+  document.getElementById('cambiarUser').onclick=function(e){e.preventDefault();localStorage.removeItem('usuarioActual');location.reload();};
+}
+var viejoSetTurno = window.setTurno;
+window.setTurno = function(t){
+  viejoSetTurno(t);
+  if(u) localStorage.setItem('turno_'+u, t);
+};
+})();
+</script>
