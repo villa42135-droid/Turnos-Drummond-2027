@@ -153,24 +153,49 @@ setInterval(function(){
 },500);
 })();
 </script>
-<div id="cesantiasCard" style="margin:12px;background:#0f172a;color:white;border-radius:14px;padding:16px">
-<h3 style="margin:0 0 10px">💰 Cesantías</h3>
-<label>Salario promedio mensual</label>
-<input id="salProm" type="number" value="10300000" style="width:100%;padding:10px;border-radius:8px;border:none;margin:4px 0 10px">
-<label>Días trabajados en el año (360 = año completo)</label>
-<input id="diasCes" type="number" value="360" style="width:100%;padding:10px;border-radius:8px;border:none;margin:4px 0 12px">
-<div id="resCes" style="background:#1e293b;padding:12px;border-radius:10px;line-height:1.7"></div>
-<p style="font-size:12px;color:#94a3b8;margin:10px 0 0">Intereses 12% se pagan el 29 de enero • Cesantías se consignan al fondo el 14 de febrero</p>
+<d% a pagar 29 Ene: <b>$'+Ma<div id="cesantiasCard2" style="margin:12px;background:#0f172a;color:white;border-radius:14px;padding:16px">
+<h3 style="margin:0 0 10px">💰 Cesantías y Vacaciones</h3>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<button id="btnCes" onclick="cambiarModo('ces')" style="flex:1;padding:12px;border:none;border-radius:10px;background:#22c55e;color:white;font-weight:800">Cesantías</button>
+<button id="btnVac" onclick="cambiarModo('vac')" style="flex:1;padding:12px;border:none;border-radius:10px;background:#334155;color:white;font-weight:800">Vacaciones</button>
+</div>
+<label>Total ganado en el año (todo: salario + extras + horas)</label>
+<input id="totalAnio" type="number" value="123600000" style="width:100%;padding:10px;border-radius:8px;border:none;margin:4px 0 10px">
+<label>Días trabajados en el año</label>
+<input id="diasTrab" type="number" value="360" style="width:100%;padding:10px;border-radius:8px;border:none;margin:4px 0 12px">
+<div id="resCes2" style="background:#1e293b;padding:12px;border-radius:10px;line-height:1.8"></div>
+<p id="fechaCes" style="font-size:12px;color:#94a3b8;margin:10px 0 0"></p>
 </div>
 <script>
-function calcCes(){
-  var s=parseFloat(document.getElementById('salProm').value)||0;
-  var d=parseFloat(document.getElementById('diasCes').value)||0;
-  var ces=s*d/360;
-  var inter=ces*0.12*d/360;
-  document.getElementById('resCes').innerHTML='Cesantías a consignar 14 Feb: <b>$'+Math.round(ces).toLocaleString('es-CO')+'</b><br>Intereses 12% a pagar 29 Ene: <b>$'+Math.round(inter).toLocaleString('es-CO')+'</b>';
+var modoCes='ces';
+function cambiarModo(m){
+  modoCes=m;
+  document.getElementById('btnCes').style.background=m=='ces'?'#22c55e':'#334155';
+  document.getElementById('btnVac').style.background=m=='vac'?'#22c55e':'#334155';
+  calcCes2();
 }
-document.getElementById('salProm').addEventListener('input',calcCes);
-document.getElementById('diasCes').addEventListener('input',calcCes);
-calcCes();
+function calcCes2(){
+  var total=parseFloat(document.getElementById('totalAnio').value)||0;
+  var dias=parseFloat(document.getElementById('diasTrab').value)||0;
+  var dia=total/360;
+  var res=document.getElementById('resCes2');
+  var fecha=document.getElementById('fechaCes');
+  if(modoCes=='ces'){
+    var ces=dia*dias;
+    var inter=ces*0.12*dias/360;
+    res.innerHTML='Valor día promedio: <b>$'+Math.round(dia).toLocaleString('es-CO')+'</b><br>Cesantías: <b>$'+Math.round(ces).toLocaleString('es-CO')+'</b><br>Intereses 12%: <b>$'+Math.round(inter).toLocaleString('es-CO')+'</b>';
+    fecha.textContent='Intereses se pagan el 29 de enero • Cesantías se consignan al fondo el 14 de febrero';
+  } else {
+    var vacBruto=dia*44*dias/360;
+    var desc=vacBruto*0.08;
+    var vac=vacBruto-desc;
+    res.innerHTML='Valor día promedio: <b>$'+Math.round(dia).toLocaleString('es-CO')+'</b><br>Vacaciones brutas (15 ley + 29 empresa = 44 días): <b>$'+Math.round(vacBruto).toLocaleString('es-CO')+'</b><br>Descuento ley 8% (salud 4% + pensión 4%): <b>-$'+Math.round(desc).toLocaleString('es-CO')+'</b><br>Vacaciones netas que te llegan: <b style="color:#4ade80">$'+Math.round(vac).toLocaleString('es-CO')+'</b><br>Días de vacaciones: <b>'+(44*dias/360).toFixed(1)+' días</b>';
+    fecha.textContent='Vacaciones: 15 días por ley + 29 días extra empresa = 44 días';
+  }
+}
+document.getElementById('totalAnio').addEventListener('input',calcCes2);
+document.getElementById('diasTrab').addEventListener('input',calcCes2);
+calcCes2();
 </script>
+}
+
