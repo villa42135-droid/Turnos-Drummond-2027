@@ -218,15 +218,15 @@ calcCes2();
       break;
     }
   }
-  // AUTOMATICO CESANTIAS Y VACACIONES
+  // AUTOMATICO CORREGIDO - SOLO Total ganado, NO toca Días
   var totalAuto = guardado=='shovel' ? 164800000 : 123600000;
-  var inputs=document.querySelectorAll('input');
-  for(var j=0;j<inputs.length;j++){
-    var txt=(inputs[j].placeholder||'')+' '+(inputs[j].closest('div')?inputs[j].closest('div').textContent:'');
-    if(txt.toLowerCase().indexOf('total ganado')>-1 || txt.toLowerCase().indexOf('ganado en el a')>-1){
-      inputs[j].value=totalAuto;
-      inputs[j].dispatchEvent(new Event('input',{bubbles:true}));
-      inputs[j].dispatchEvent(new Event('change',{bubbles:true}));
+  var labels=document.querySelectorAll('label, div, p, span');
+  for(var k=0;k<labels.length;k++){
+    if(labels[k].textContent && labels[k].textContent.trim().indexOf('Total ganado en el año')===0){
+      var cont=labels[k].parentNode;
+      var inp=cont.querySelector('input');
+      if(inp){ inp.value=totalAuto; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); }
+      break;
     }
   }
 })();
