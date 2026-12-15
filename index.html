@@ -78,7 +78,49 @@ while(pay.getDay()!==5){pay.setDate(pay.getDate()-1);if(isFest(pay))continue;}
 while(isFest(pay)){pay.setDate(pay.getDate()-1);while(pay.getDay()!==5){pay.setDate(pay.getDate()-1);}}
 return {date:pay,moved:pay.getTime()!==d.getTime(),orig:new Date(d)};
 }
-function render(){var cal=document.getElementById('cal');cal.innerHTML='';var start=new Date(2026,11,1);for(var mi=0;mi<14;mi++){var y=start.getFullYear(),m=start.getMonth()+mi;var first=new Date(y,m,1),last=new Date(y,m+1,0);var div=document.createElement('div');div.className='month';var grid=document.createElement('div');grid.className='grid';['LUN','MAR','MIE','JUE','VIE','SAB','DOM'].forEach(function(x){var e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e);});var offset=(first.getDay()+6)%7;for(var i=0;i<offset;i++){grid.appendChild(document.createElement('div'));}for(var d=1;d<=last.getDate();d++){var date=new Date(y,m,d);var code=getCode(date,turno);var fest=isFest(date);var cell=document.createElement('div');cell.className='day'+(key(date)===key(new Date())?' today':'');var numClass=isSun(date)||fest?'num dom':'num';var label=code==='D'?'Dia':code==='N'?'Noche':'Libre';var badge='';if(date.getDate()===9||date.getDate()===24)badge='<div class="badge badgeC">C</div>';if(date.getDate()===15||date.getDate()===last.getDate())badge='<div class="badge badgeS">$</div>';cell.innerHTML='<div class="'+numClass+'">'+d+'</div>'+(fest?'<div class="festName">'+fest+'</div>':'')+'<div class="code '+code+'">'+label+'</div>'+badge;(function(dt){cell.onclick=function(){showDay(dt);}})(date);grid.appendChild(cell);}div.appendChild(grid);cal.appendChild(div);}renderLiq();updateLabel();}
+function render(){
+  var cal=document.getElementById('cal');
+  cal.innerHTML='';
+  var start=new Date(2026,11,1);
+  var nombres=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  for(var mi=0; mi<14; mi++){
+    var totalMes = start.getMonth()+mi;
+    var y = start.getFullYear() + Math.floor(totalMes/12);
+    var m = totalMes % 12;
+    var first=new Date(y,m,1), last=new Date(y,m+1,0);
+    var div=document.createElement('div');
+    div.className='month';
+    var titulo=document.createElement('div');
+    titulo.className='monthTitle';
+    titulo.textContent=nombres[m]+' '+y;
+    div.appendChild(titulo);
+    var grid=document.createElement('div');
+    grid.className='grid';
+    ['LUN','MAR','MIE','JUE','VIE','SAB','DOM'].forEach(function(x){
+      var e=document.createElement('div');e.className='dow';e.textContent=x;grid.appendChild(e);
+    });
+    var offset=(first.getDay()+6)%7;
+    for(var i=0;i<offset;i++){grid.appendChild(document.createElement('div'));}
+    for(var d=1; d<=last.getDate(); d++){
+      var date=new Date(y,m,d);
+      var code=getCode(date,turno);
+      var fest=isFest(date);
+      var cell=document.createElement('div');
+      cell.className='day'+(key(date)===key(new Date())?' today':'');
+      var numClass=isSun(date)||fest?'num dom':'num';
+      var label=code==='D'?'Dia':code==='N'?'Noche':'Libre';
+      var badge='';
+      if(date.getDate()===9||date.getDate()===24) badge='<div class="badge badgeC">C</div>';
+      if(date.getDate()===15||date.getDate()===last.getDate()) badge='<div class="badge badgeS">$</div>';
+      cell.innerHTML='<div class="'+numClass+'">'+d+'</div>'+(fest?'<div class="festName">'+fest+'</div>':'')+'<div class="code '+code+'">'+label+'</div>'+badge;
+      (function(dt){cell.onclick=function(){showDay(dt);}})(date);
+      grid.appendChild(cell);
+    }
+    div.appendChild(grid);
+    cal.appendChild(div);
+  }
+  renderLiq();updateLabel();
+}
 function renderLiq(){var box=document.getElementById('liqBox');box.innerHTML='';var idx=Math.round(document.getElementById('calWrap').scrollLeft/document.getElementById('calWrap').clientWidth||0);var base=new Date(2026,11+idx,1);var y=base.getFullYear(),m=base.getMonth();var periods=[{title:'Primera quincena',start:new Date(y,m-1,25),end:new Date(y,m,9),pay:new Date(y,m,15)},{title:'Segunda quincena',start:new Date(y,m,10),end:new Date(y,m,24),pay:new Date(y,m+1,0)}];periods.forEach(function(p){var totD=0,totN=0,totL=0,cD=0,cN=0,cL=0,totH=0;for(var d=new Date(p.start);d<=p.end;d.setDate(d.getDate()+1)){var r=payFor(new Date(d),turno);totH+=r.hours;if(r.eff==='D'){totD+=r.amount;cD++}else if(r.eff==='N'){totN+=r.amount;cN++}else{totL+=r.amount;cL++}}var bruto=totD+totN+totL;
     var diasPeriodo=0; for(var dd=new Date(p.start); dd<=p.end; dd.setDate(dd.getDate()+1)){diasPeriodo++;}
 var promDiario=diasPeriodo>0?bruto/diasPeriodo:0;
