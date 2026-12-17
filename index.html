@@ -178,18 +178,32 @@ function mostrarCandado(){
 }
 
 function pedirPremium(){
-  var msg="Hola socio, quiero la versión PREMIUM del Calendario Turnos 2027 por $10.000. ¿Cómo pago?";
+  var msg="Hola VILLANO, quiero la versión PREMIUM del Calendario Turnos 2027 por $10.000. ¿Cómo pago?";
   window.open("https://wa.me/"+TU_WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
-function pedirCodigo(){
-  var c=prompt("Escribe el código que te dio el vendedor por WhatsApp:");
+async function pedirCodigo(){
+  var c = prompt("Escribe el código que te dio el VILLANO:");
   if(!c) return;
-  if(c.trim().toUpperCase()===CODIGO_PREMIUM){
-    localStorage.setItem('premium_2027','SI');
-    alert("¡Listo socio! Ya tienes la PREMIUM desbloqueada 🔥");
-    location.reload();
-  }else{
-    alert("Ese código no es, socio. Escríbele al vendedor por WhatsApp.");
+  c = c.trim().toUpperCase();
+  
+  alert("Verificando tu código, espera un momentico...");
+  
+  try{
+    var res = await fetch("https://script.google.com/macros/s/AKfycbxf7ebG8LhYYbg1u83NwLc2JuNVlHZQ7O53XgGZ5WmJwvLgyuthqZAaJaMcS0P3oVq1vA/exec", {
+      method: "POST",
+      body: JSON.stringify({codigo: c, quien: "Cliente WhatsApp"})
+    });
+    var data = await res.json();
+    
+    if(data.ok){
+      localStorage.setItem('premium_2027','SI');
+      alert("¡Listo Drumero! Ya tienes la PREMIUM 🔥");
+      location.reload();
+    }else{
+      alert(data.msg + " Escríbele al VILLANO por WhatsApp.");
+    }
+  }catch(e){
+    alert("Error de conexión, intenta otra vez, socio.");
   }
 }
 
