@@ -224,6 +224,29 @@ window.render = function(){
 };
 setTimeout(function(){ try{render();}catch(e){} },500);
 </script>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var enApp = /WhatsApp|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
+  if(!enApp) return;
+  var esIphone = /iPhone|iPad|iPod/i.test(ua);
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;inset:0;background:#111;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:sans-serif";
+  d.innerHTML = "<h2>¡Ojo, villano! 👀</h2><p>No metas tu código aquí en WhatsApp, porque no te va a quedar guardado.</p>" +
+    (esIphone
+      ? "<p>Toca el botón, copia el link y pégalo en <b>Safari</b>.</p><button id='btnChrome' style='padding:14px 22px;font-size:18px;border-radius:10px;border:0'>Copiar link pa' Safari</button>"
+      : "<p>Toca el botón y ábrelo en <b>Chrome</b>. Ahí sí metes tu código.</p><button id='btnChrome' style='padding:14px 22px;font-size:18px;border-radius:10px;border:0'>Abrir en Chrome</button>");
+  document.body.appendChild(d);
+  document.getElementById("btnChrome").onclick = function(){
+    if(esIphone){
+      navigator.clipboard.writeText(location.href);
+      this.textContent = "¡Copiado! Pégalo en Safari";
+    } else {
+      location.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
+    }
+  };
+})();
+</script>
 </body>
 </html>
 <script>
