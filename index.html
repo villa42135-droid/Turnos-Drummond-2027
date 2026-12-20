@@ -157,7 +157,7 @@ var TU_WHATSAPP = "573502477483";
 var PRECIO = "$10.000";
 var CODIGO_PREMIUM = "DRUMMOND2027";
 
-function esPremium(){ return localStorage.getItem('premium_2027')==='SI'; }
+function esPremium(){ if(localStorage.getItem('premium_2027')!=='SI') return false; var v=localStorage.getItem('vencimiento_premium'); if(v && new Date()>new Date(v)) return false; return true; }
 
 function mostrarCandado(){
   if(esPremium()) return;
@@ -196,12 +196,14 @@ async function pedirCodigo(){
     var data = await res.json();
     
     if(data.ok){
-      localStorage.setItem('premium_2027','SI');
-      alert("¡Listo Drumero! Ya tienes la PREMIUM 🔥");
-      location.reload();
-    }else{
-      alert(data.msg + " Escríbele al VILLANO por WhatsApp.");
-    }
+  localStorage.setItem('premium_2027','SI');
+  localStorage.setItem('codigo_premium', c);
+  if(data.vencimiento) localStorage.setItem('vencimiento_premium', data.vencimiento);
+  alert(data.tipo==='PRUEBA' ? '¡Prueba activada, Drumero! Tienes 7 días gratis 🎉' : '¡Listo Drumero! Ya tienes la PREMIUM 🔥');
+  location.reload();
+}else{
+  alert((data.mensaje || 'Código no válido') + ' Escríbele al VILLANO por WhatsApp.');
+}
   }catch(e){
     alert("Error de conexión, intenta otra vez, socio.");
   }
@@ -223,6 +225,26 @@ window.render = function(){
   }
 };
 setTimeout(function(){ try{render();}catch(e){} },500);
+  async function verificarPremium(){
+  var c = localStorage.getItem('codigo_premium');
+  if(!c || !esPremium()) return;
+  try{
+    var r = await fetch('https://script.google.com/macros/s/AKfycbxf7ebG8LhYYbg1u83NwLc2JuNVlHZQ7O53XgGZ5WmJwvLgyuthqZAaJaMcS0P3oVq1vA/exec', {
+      method:'POST',
+      body: JSON.stringify({codigo:c, accion:'verificar'})
+    });
+    var data = await r.json();
+    if(data.ok){
+      if(data.vencimiento) localStorage.setItem('vencimiento_premium', data.vencimiento);
+    }else{
+      localStorage.removeItem('premium_2027');
+      localStorage.removeItem('vencimiento_premium');
+      alert('Tu prueba venció, Drumero. Escríbele al VILLANO pa\' seguir con la PREMIUM 🔥');
+      location.reload();
+    }
+  }catch(e){}
+}
+verificarPremium();
 </script>
 <script>
 (function(){
