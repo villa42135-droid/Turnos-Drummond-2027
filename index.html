@@ -353,6 +353,12 @@ function cambiarModo(m){
   calcCes2();
 }
 function calcCes2(){
+  var totAuto=0;
+for(var dd=new Date(2027,0,1); dd<=new Date(2027,11,31); dd.setDate(dd.getDate()+1)){
+  totAuto += payFor(new Date(dd), turno).amount;
+}
+document.getElementById('totalAnio').value = Math.round(totAuto);
+document.getElementById('diasTrab').value = 360;
   var total=parseFloat(document.getElementById('totalAnio').value)||0;
   var dias=parseFloat(document.getElementById('diasTrab').value)||0;
   var dia=total/360;
